@@ -55,4 +55,15 @@ def newThetas(theta0: float, theta1: float, tmp0: float, tmp1: float) -> tuple[f
     theta1 = theta1 - tmp1
     return theta0, theta1
 
+def calculateR2Score(realPrices: list, estimatedPrices: list, priceMean: float) -> float:    
+    modelError = 0
+    pricesTuple = zip(realPrices, estimatedPrices)
+    for real, predicted in pricesTuple:
+        modelError += (real - predicted) ** 2
 
+    meanError = 0
+    for price in realPrices:
+        meanError += (price - priceMean) ** 2
+
+    r2Score = 1 - (modelError / meanError)
+    return r2Score
