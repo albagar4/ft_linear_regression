@@ -12,7 +12,7 @@ GRID = "#f6d5e0"
 
 
 def drawData(mileageList: list[float], pricesList: list[float]):
-    plt.scatter(mileageList, pricesList, color=POINTS, edgecolors=POINTS_BORDER, label=f"Cars in the dataset ({len(mileageList)})")
+    plt.scatter(mileageList, pricesList, color=POINTS, edgecolors=POINTS_BORDER)
 
 
 def drawRegressionLine(mileageList: list[float], theta0: float, theta1: float):
@@ -21,7 +21,7 @@ def drawRegressionLine(mileageList: list[float], theta0: float, theta1: float):
     lowestPrice = formulas.estimatePrice(lowestMileage, theta0, theta1)
     highestPrice = formulas.estimatePrice(highestMileage, theta0, theta1)
 
-    plt.plot([lowestMileage, highestMileage], [lowestPrice, highestPrice], color=LINE, label=f"Model: price = {(theta1):.4f} · km + {theta0:.0f}")
+    plt.plot([lowestMileage, highestMileage], [lowestPrice, highestPrice], color=LINE)
 
 
 def decorateChart():
