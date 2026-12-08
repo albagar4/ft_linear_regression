@@ -1,9 +1,12 @@
 #!/bin/bash
-# Runs train.py with every CSV in data/tests and checks the result:
+# Runs train.py with every CSV in tests/data and checks the result:
 #   ok_*.csv   -> must train and save the thetas
 #   err_*.csv  -> must stop with an "Error: ..." message (never a Python traceback)
 # Then runs predict.py with different results.csv files and typed mileages.
-# Usage: ./run_tests.sh   (or: make test)
+# Usage: make -C tests   (or: bash tests/run_tests.sh)
+
+# Always run from the project root, wherever the script is called from
+cd "$(dirname "$0")/.." || exit 1
 
 PY=${PY:-env/bin/python}
 LR=${LR:-0.1}
@@ -49,16 +52,16 @@ check() {
 }
 
 printf "\n${BOLD}🟢 Should train${RESET}\n"
-for file in data/tests/ok_*.csv; do
+for file in tests/data/ok_*.csv; do
     check ok "$file"
 done
 
 printf "\n${BOLD}🔴 Should fail with a clear error${RESET}\n"
-for file in data/tests/err_*.csv; do
+for file in tests/data/err_*.csv; do
     check err "$file"
 done
 check err "not_found.csv"
-check err "data/tests"
+check err "tests/data"
 
 # checkPredict <ok|err> <name> <results.csv content> <typed mileage> <text the output must contain>
 #   results content: "none" = no file, "trained" = trained with data.csv, "dir" = a folder, else the file text
