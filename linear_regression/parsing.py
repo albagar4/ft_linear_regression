@@ -1,4 +1,5 @@
 import math
+import linear_regression.tools as tools
 
 def readData(path: str) -> tuple[list[float], list[float]]:
     mileageList = []
@@ -30,6 +31,23 @@ def readData(path: str) -> tuple[list[float], list[float]]:
             pricesList.append(price)
 
     return mileageList, pricesList
+
+def retrieveThetas() -> tuple[float, float]:
+    try:
+        with open("data/results.csv", "r", encoding="utf-8") as file:
+            lines = file.read().splitlines()
+            if len(lines) != 2 or lines[0] != "theta0,theta1":
+                raise ValueError("data/results.csv: invalid format, run train.py again")
+            theta0, theta1 = lines[1].split(",")
+
+            if not tools.isFloat(theta0) or not tools.isFloat(theta1):
+                raise ValueError("data/results.csv: thetas must be numbers, run train.py again")
+            if not math.isfinite(float(theta0)) or not math.isfinite(float(theta1)):
+                raise ValueError("data/results.csv: thetas must be finite numbers, run train.py again")
+    except FileNotFoundError:
+        return 0.0, 0.0
+
+    return float(theta0), float(theta1)
 
 def writeResults(theta0: float, theta1: float):
     with open("data/results.csv", "w", encoding="utf-8") as file:

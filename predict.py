@@ -2,27 +2,11 @@ import math
 import sys
 import linear_regression.formulas as formulas
 import linear_regression.tools as tools
-
-def retrieveThetas() -> tuple[float, float]:
-    try:
-        with open("data/results.csv", "r", encoding="utf-8") as file:
-            lines = file.read().splitlines()
-            if len(lines) != 2 or lines[0] != "theta0,theta1":
-                raise ValueError("data/results.csv: invalid format, run train.py again")
-            theta0, theta1 = lines[1].split(",")
-
-            if not tools.isFloat(theta0) or not tools.isFloat(theta1):
-                raise ValueError("data/results.csv: thetas must be numbers, run train.py again")
-            if not math.isfinite(float(theta0)) or not math.isfinite(float(theta1)):
-                raise ValueError("data/results.csv: thetas must be finite numbers, run train.py again")
-    except FileNotFoundError:
-        return 0.0, 0.0
-
-    return float(theta0), float(theta1)
+import linear_regression.parsing as parsing
 
 def main():
     try:
-        theta0, theta1 = retrieveThetas()
+        theta0, theta1 = parsing.retrieveThetas()
         mileage = input("Enter the car's mileage (km): ").strip()
         if not tools.isFloat(mileage):
             print(f"Error: mileage must be a number", file=sys.stderr)

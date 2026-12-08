@@ -1,4 +1,4 @@
-PYTHON	= python3
+PYTHON	= python3.13
 VENV	= env
 PY		= $(VENV)/bin/python
 
@@ -23,6 +23,9 @@ train: $(VENV)
 predict: $(VENV)
 	$(PY) predict.py
 
+plot: $(VENV)
+	$(PY) plot.py
+
 test: $(VENV)
 	@PY=$(PY) LR=$(LR) ITER=$(ITER) DATA=$(DATA) bash run_tests.sh
 
@@ -35,4 +38,4 @@ fclean: clean
 
 re: fclean venv
 
-.PHONY: all venv train predict test clean fclean re
+.PHONY: all venv train predict plot test clean fclean re
